@@ -3,21 +3,21 @@ name = "macdefaultbrowsy"
 description = ""
 readme = "README.md"
 requires-python = ">=3.10"
-keywords = [ ]
-dynamic = [ "version" ]
+keywords = []
+dynamic = ["version"]
 classifiers = [
-"Development Status :: 4 - Beta",
-"Programming Language :: Python",
-"Programming Language :: Python :: 3.10",
-"Programming Language :: Python :: 3.11",
-"Programming Language :: Python :: 3.12",
-"Programming Language :: Python :: Implementation :: CPython",
-"Programming Language :: Python :: Implementation :: PyPy",
-"Operating System :: OS Independent",
-"License :: OSI Approved :: MIT License",
-"Intended Audience :: Developers"
+  "Development Status :: 4 - Beta",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: Implementation :: CPython",
+  "Programming Language :: Python :: Implementation :: PyPy",
+  "Operating System :: OS Independent",
+  "License :: OSI Approved :: MIT License",
+  "Intended Audience :: Developers",
 ]
-dependencies = [ "pyobjc-framework-LaunchServices", "loguru", "fire" ]
+dependencies = ["pyobjc-framework-LaunchServices", "loguru", "fire"]
 
 
 [[project.authors]]
@@ -37,57 +37,57 @@ Source = "https://github.com/twardoch/macdefaultbrowsy"
 
 [project.optional-dependencies]
 dev = [
-"pre-commit>=4.1.0",
-"ruff>=0.9.7",
-"mypy>=1.15.0",
-"absolufy-imports>=0.3.1",
-"pyupgrade>=3.19.1",
-"isort>=6.0.1"
+  "pre-commit>=4.1.0",
+  "ruff>=0.9.7",
+  "mypy>=1.15.0",
+  "absolufy-imports>=0.3.1",
+  "pyupgrade>=3.19.1",
+  "isort>=6.0.1",
 ]
 build = [
-"build>=1.0.0",
-"hatchling>=1.27.0",
-"hatch-vcs>=0.4.0",
-"pyinstaller>=6.0.0"
+  "build>=1.0.0",
+  "hatchling>=1.27.0",
+  "hatch-vcs>=0.4.0",
+  "pyinstaller>=6.0.0",
 ]
 test = [
-"pytest>=8.3.4",
-"pytest-cov>=6.0.0",
-"pytest-xdist>=3.6.1",
-"pytest-benchmark[histogram]>=5.1.0",
-"pytest-asyncio>=0.25.3",
-"coverage[toml]>=7.6.12"
+  "pytest>=8.3.4",
+  "pytest-cov>=6.0.0",
+  "pytest-xdist>=3.6.1",
+  "pytest-benchmark[histogram]>=5.1.0",
+  "pytest-asyncio>=0.25.3",
+  "coverage[toml]>=7.6.12",
 ]
 docs = [
-"sphinx>=7.2.6",
-"sphinx-rtd-theme>=2.0.0",
-"sphinx-autodoc-typehints>=2.0.0",
-"myst-parser>=3.0.0"
+  "sphinx>=7.2.6",
+  "sphinx-rtd-theme>=2.0.0",
+  "sphinx-autodoc-typehints>=2.0.0",
+  "myst-parser>=3.0.0",
 ]
 all = [
-"myst-parser>=3.0.0",
-"sphinx-autodoc-typehints>=2.0.0",
-"sphinx-rtd-theme>=2.0.0",
-"sphinx>=7.2.6",
-"absolufy-imports>=0.3.1",
-"coverage[toml]>=7.6.12",
-"fire",
-"isort>=6.0.1",
-"loguru",
-"mypy>=1.15.0",
-"pre-commit>=4.1.0",
-"pyobjc-framework-LaunchServices",
-"pytest-asyncio>=0.25.3",
-"pytest-benchmark[histogram]>=5.1.0",
-"pytest-cov>=6.0.0",
-"pytest-xdist>=3.6.1",
-"pytest>=8.3.4",
-"pyupgrade>=3.19.1",
-"ruff>=0.9.7",
-"build>=1.0.0",
-"hatchling>=1.27.0",
-"hatch-vcs>=0.4.0",
-"pyinstaller>=6.0.0"
+  "myst-parser>=3.0.0",
+  "sphinx-autodoc-typehints>=2.0.0",
+  "sphinx-rtd-theme>=2.0.0",
+  "sphinx>=7.2.6",
+  "absolufy-imports>=0.3.1",
+  "coverage[toml]>=7.6.12",
+  "fire",
+  "isort>=6.0.1",
+  "loguru",
+  "mypy>=1.15.0",
+  "pre-commit>=4.1.0",
+  "pyobjc-framework-LaunchServices",
+  "pytest-asyncio>=0.25.3",
+  "pytest-benchmark[histogram]>=5.1.0",
+  "pytest-cov>=6.0.0",
+  "pytest-xdist>=3.6.1",
+  "pytest>=8.3.4",
+  "pyupgrade>=3.19.1",
+  "ruff>=0.9.7",
+  "build>=1.0.0",
+  "hatchling>=1.27.0",
+  "hatch-vcs>=0.4.0",
+  "pyinstaller>=6.0.0",
 ]
 
 
@@ -96,20 +96,17 @@ macdefaultbrowsy = "macdefaultbrowsy.__main__:cli"
 
 
 [build-system]
-requires = [ "hatchling>=1.27.0", "hatch-vcs>=0.4.0" ]
+requires = ["hatchling>=1.27.0", "hatch-vcs>=0.4.0"]
 build-backend = "hatchling.build"
 
 
 [tool.hatch.build]
-include = [
-"src/macdefaultbrowsy/py.typed",
-"src/macdefaultbrowsy/data/**/*"
-]
-exclude = [ "**/__pycache__", "**/.pytest_cache", "**/.mypy_cache" ]
+include = ["src/macdefaultbrowsy/py.typed", "src/macdefaultbrowsy/data/**/*"]
+exclude = ["**/__pycache__", "**/.pytest_cache", "**/.mypy_cache"]
 
 
 [tool.hatch.build.targets.wheel]
-packages = [ "src/macdefaultbrowsy" ]
+packages = ["src/macdefaultbrowsy"]
 reproducible = true
 
 
@@ -126,8 +123,8 @@ allow-direct-references = true
 
 
 [tool.hatch.envs.default]
-features = [ "dev", "test", "all" ]
-dependencies = [ ]
+features = ["dev", "test", "all"]
+dependencies = []
 
 
 [tool.hatch.envs.default.scripts]
@@ -135,47 +132,41 @@ test = "pytest {args:tests}"
 test-cov = "pytest --cov-report=term-missing --cov-config=pyproject.toml --cov=src/macdefaultbrowsy --cov=tests {args:tests}"
 type-check = "mypy src/macdefaultbrowsy tests"
 lint = [
-"ruff check src/macdefaultbrowsy tests",
-"ruff format --respect-gitignore src/macdefaultbrowsy tests"
+  "ruff check src/macdefaultbrowsy tests",
+  "ruff format --respect-gitignore src/macdefaultbrowsy tests",
 ]
 fmt = [
-"ruff format --respect-gitignore src/macdefaultbrowsy tests",
-"ruff check --fix src/macdefaultbrowsy tests"
+  "ruff format --respect-gitignore src/macdefaultbrowsy tests",
+  "ruff check --fix src/macdefaultbrowsy tests",
 ]
 fix = [
-"ruff check --fix --unsafe-fixes src/macdefaultbrowsy tests",
-"ruff format --respect-gitignore src/macdefaultbrowsy tests"
+  "ruff check --fix --unsafe-fixes src/macdefaultbrowsy tests",
+  "ruff format --respect-gitignore src/macdefaultbrowsy tests",
 ]
 
 
 [[tool.hatch.envs.all.matrix]]
-python = [ "3.10", "3.11", "3.12" ]
+python = ["3.10", "3.11", "3.12"]
 
 
 [tool.hatch.envs.lint]
 detached = true
-features = [ "dev" ]
+features = ["dev"]
 
 
 [tool.hatch.envs.lint.scripts]
 typing = "mypy --install-types --non-interactive {args:src/macdefaultbrowsy tests}"
-style = [
-"ruff check {args:.}",
-"ruff format --respect-gitignore {args:.}"
-]
-fmt = [
-"ruff format --respect-gitignore {args:.}",
-"ruff check --fix {args:.}"
-]
+style = ["ruff check {args:.}", "ruff format --respect-gitignore {args:.}"]
+fmt = ["ruff format --respect-gitignore {args:.}", "ruff check --fix {args:.}"]
 fix = [
-"ruff check --fix --unsafe-fixes {args:.}",
-"ruff format --respect-gitignore {args:.}"
+  "ruff check --fix --unsafe-fixes {args:.}",
+  "ruff format --respect-gitignore {args:.}",
 ]
-all = [ "style", "typing", "fix" ]
+all = ["style", "typing", "fix"]
 
 
 [tool.hatch.envs.test]
-features = [ "test" ]
+features = ["test"]
 
 
 [tool.hatch.envs.test.scripts]
@@ -186,7 +177,7 @@ bench-save = "python -m pytest -v -p no:briefcase tests/test_benchmark.py --benc
 
 
 [tool.hatch.envs.docs]
-features = [ "docs" ]
+features = ["docs"]
 
 
 [tool.hatch.envs.docs.scripts]
@@ -194,7 +185,7 @@ build = "sphinx-build -b html docs/source docs/build"
 
 
 [tool.hatch.envs.ci]
-features = [ "test" ]
+features = ["test"]
 
 
 [tool.hatch.envs.ci.scripts]
@@ -203,32 +194,32 @@ test = "pytest --cov=src/macdefaultbrowsy --cov-report=xml"
 
 [tool.coverage.paths]
 macdefaultbrowsy = [
-"src/macdefaultbrowsy",
-"*/macdefaultbrowsy/src/macdefaultbrowsy"
+  "src/macdefaultbrowsy",
+  "*/macdefaultbrowsy/src/macdefaultbrowsy",
 ]
-tests = [ "tests", "*/macdefaultbrowsy/tests" ]
+tests = ["tests", "*/macdefaultbrowsy/tests"]
 
 
 [tool.coverage.report]
 exclude_lines = [
-"no cov",
-"if __name__ = = .__main__.:",
-"if TYPE_CHECKING:",
-"pass",
-"raise NotImplementedError",
-"raise ImportError",
-"except ImportError",
-"except KeyError",
-"except AttributeError",
-"except NotImplementedError"
+  "no cov",
+  "if __name__ = = .__main__.:",
+  "if TYPE_CHECKING:",
+  "pass",
+  "raise NotImplementedError",
+  "raise ImportError",
+  "except ImportError",
+  "except KeyError",
+  "except AttributeError",
+  "except NotImplementedError",
 ]
 
 
 [tool.coverage.run]
-source_pkgs = [ "src/macdefaultbrowsy", "tests" ]
+source_pkgs = ["src/macdefaultbrowsy", "tests"]
 branch = true
 parallel = true
-omit = [ "src/macdefaultbrowsy/__about__.py" ]
+omit = ["src/macdefaultbrowsy/__about__.py"]
 
 
 [tool.mypy]
@@ -247,7 +238,7 @@ warn_unreachable = true
 
 
 [[tool.mypy.overrides]]
-module = [ "tests.*" ]
+module = ["tests.*"]
 disallow_untyped_defs = false
 disallow_incomplete_defs = false
 
@@ -257,30 +248,30 @@ addopts = "-v --durations=10 -p no:briefcase"
 asyncio_mode = "auto"
 asyncio_default_fixture_loop_scope = "function"
 console_output_style = "progress"
-filterwarnings = [ "ignore::DeprecationWarning", "ignore::UserWarning" ]
+filterwarnings = ["ignore::DeprecationWarning", "ignore::UserWarning"]
 log_cli = true
 log_cli_level = "INFO"
 markers = [
-"benchmark: marks tests as benchmarks (select with '-m benchmark')",
-"unit: mark a test as a unit test",
-"integration: mark a test as an integration test",
-"permutation: tests for permutation functionality",
-"parameter: tests for parameter parsing",
-"prompt: tests for prompt parsing"
+  "benchmark: marks tests as benchmarks (select with '-m benchmark')",
+  "unit: mark a test as a unit test",
+  "integration: mark a test as an integration test",
+  "permutation: tests for permutation functionality",
+  "parameter: tests for parameter parsing",
+  "prompt: tests for prompt parsing",
 ]
 norecursedirs = [
-".*",
-"build",
-"dist",
-"venv",
-"__pycache__",
-"*.egg-info",
-"_private"
+  ".*",
+  "build",
+  "dist",
+  "venv",
+  "__pycache__",
+  "*.egg-info",
+  "_private",
 ]
-python_classes = [ "Test*" ]
-python_files = [ "test_*.py" ]
-python_functions = [ "test_*" ]
-testpaths = [ "tests" ]
+python_classes = ["Test*"]
+python_files = ["test_*.py"]
+python_functions = ["test_*"]
+testpaths = ["tests"]
 
 
 [tool.pytest-benchmark]
@@ -289,16 +280,7 @@ min_time = 0.1
 histogram = true
 storage = "file"
 save-data = true
-compare = [
-"min",
-"max",
-"mean",
-"stddev",
-"median",
-"iqr",
-"ops",
-"rounds"
-]
+compare = ["min", "max", "mean", "stddev", "median", "iqr", "ops", "rounds"]
 
 
 [tool.ruff]
@@ -308,65 +290,65 @@ line-length = 120
 
 [tool.ruff.lint]
 select = [
-"A",
-"ARG",
-"ASYNC",
-"B",
-"C",
-"DTZ",
-"E",
-"EM",
-"F",
-"FBT",
-"I",
-"ICN",
-"ISC",
-"LOG",
-"N",
-"PLC",
-"PLE",
-"PLR",
-"PLW",
-"PT",
-"PTH",
-"PYI",
-"RET",
-"RSE",
-"RUF",
-"S",
-"SIM",
-"T",
-"TCH",
-"TID",
-"UP",
-"W",
-"YTT"
+  "A",
+  "ARG",
+  "ASYNC",
+  "B",
+  "C",
+  "DTZ",
+  "E",
+  "EM",
+  "F",
+  "FBT",
+  "I",
+  "ICN",
+  "ISC",
+  "LOG",
+  "N",
+  "PLC",
+  "PLE",
+  "PLR",
+  "PLW",
+  "PT",
+  "PTH",
+  "PYI",
+  "RET",
+  "RSE",
+  "RUF",
+  "S",
+  "SIM",
+  "T",
+  "TCH",
+  "TID",
+  "UP",
+  "W",
+  "YTT",
 ]
 ignore = [
-"B027",
-"C901",
-"FBT003",
-"PLR0911",
-"PLR0912",
-"PLR0913",
-"PLR0915",
-"PLR1714",
-"PLW0603",
-"PT013",
-"PTH123",
-"PYI056",
-"S105",
-"S106",
-"S107",
-"S110",
-"SIM102"
+  "B027",
+  "C901",
+  "FBT003",
+  "PLR0911",
+  "PLR0912",
+  "PLR0913",
+  "PLR0915",
+  "PLR1714",
+  "PLW0603",
+  "PT013",
+  "PTH123",
+  "PYI056",
+  "S105",
+  "S106",
+  "S107",
+  "S110",
+  "SIM102",
 ]
-unfixable = [ "F401" ]
-exclude = [ ".git", ".venv", "venv", "dist", "build" ]
+unfixable = ["F401"]
+exclude = [".git", ".venv", "venv", "dist", "build"]
 
 
 [tool.ruff.lint.isort]
-known-first-party = [ "macdefaultbrowsy" ]
+known-first-party = ["macdefaultbrowsy"]
 
 
 [tool.ruff.lint.flake8-tidy-imports]
@@ -374,4 +356,4 @@ ban-relative-imports = "all"
 
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**/*" = [ "PLR2004", "S101", "TID252" ]
+"tests/**/*" = ["PLR2004", "S101", "TID252"]

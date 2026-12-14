@@ -64,21 +64,24 @@ The project uses **git-tag-based semantic versioning** with the following compon
 ### Installation
 
 1. **Clone the repository**:
+
    ```bash
    git clone https://github.com/twardoch/macdefaultbrowsy.git
    cd macdefaultbrowsy
    ```
 
-2. **Validate setup**:
+1. **Validate setup**:
+
    ```bash
    ./scripts/validate.sh
    ```
 
-3. **Install dependencies**:
+1. **Install dependencies**:
+
    ```bash
    # With uv (recommended)
    uv pip install -e ".[dev,test]"
-   
+
    # Or with pip
    pip install -e ".[dev,test]"
    ```
@@ -88,6 +91,7 @@ The project uses **git-tag-based semantic versioning** with the following compon
 ### 1. Validation Script (`scripts/validate.sh`)
 
 Checks project setup and dependencies:
+
 ```bash
 ./scripts/validate.sh
 ```
@@ -95,11 +99,13 @@ Checks project setup and dependencies:
 ### 2. Test Script (`scripts/test.sh`)
 
 Runs the complete test suite:
+
 ```bash
 ./scripts/test.sh
 ```
 
 Features:
+
 - Code quality checks with Ruff
 - Type checking with mypy
 - Unit tests with pytest
@@ -108,28 +114,33 @@ Features:
 ### 3. Build Script (`scripts/build.sh`)
 
 Builds Python distributions:
+
 ```bash
 ./scripts/build.sh
 ```
 
 Creates:
+
 - Wheel distribution (`.whl`)
 - Source distribution (`.tar.gz`)
 
 ### 4. Binary Build Script (`scripts/build-binary.sh`)
 
 Creates standalone binaries (macOS only):
+
 ```bash
 ./scripts/build-binary.sh
 ```
 
 Creates:
+
 - Standalone binary executable
 - Distributable tarball
 
 ### 5. Release Script (`scripts/release.sh`)
 
 Creates git tags and triggers releases:
+
 ```bash
 ./scripts/release.sh 1.2.3        # Release version 1.2.3
 ./scripts/release.sh 1.2.3-rc1    # Release candidate
@@ -137,6 +148,7 @@ Creates git tags and triggers releases:
 ```
 
 Features:
+
 - Validates version format
 - Checks for clean working directory
 - Runs tests and builds
@@ -146,6 +158,7 @@ Features:
 ### 6. Complete Workflow (`scripts/all.sh`)
 
 Runs the entire build and test workflow:
+
 ```bash
 ./scripts/all.sh                  # Run everything
 ./scripts/all.sh --skip-tests     # Skip tests
@@ -187,11 +200,13 @@ pytest --cov=src/macdefaultbrowsy --cov-report=html tests/
 ### Automated Release Workflow
 
 1. **Create release tag**:
+
    ```bash
    ./scripts/release.sh 1.2.3
    ```
 
-2. **GitHub Actions automatically**:
+1. **GitHub Actions automatically**:
+
    - Runs tests on multiple Python versions and platforms
    - Builds Python distributions
    - Creates multiplatform binaries
@@ -201,23 +216,27 @@ pytest --cov=src/macdefaultbrowsy --cov-report=html tests/
 ### Manual Release Steps
 
 1. **Ensure clean main branch**:
+
    ```bash
    git checkout main
    git pull origin main
    git status  # Should be clean
    ```
 
-2. **Run complete workflow**:
+1. **Run complete workflow**:
+
    ```bash
    ./scripts/all.sh
    ```
 
-3. **Create release tag**:
+1. **Create release tag**:
+
    ```bash
    ./scripts/release.sh <version>
    ```
 
-4. **Monitor GitHub Actions**:
+1. **Monitor GitHub Actions**:
+
    - Check workflow status
    - Verify PyPI publication
    - Confirm GitHub release creation
@@ -227,11 +246,13 @@ pytest --cov=src/macdefaultbrowsy --cov-report=html tests/
 ### CI Workflow (`.github/workflows/push.yml`)
 
 Triggers on:
+
 - Push to main branch
 - Pull requests
 - Manual dispatch
 
 Jobs:
+
 - **Code Quality**: Ruff linting and formatting
 - **Testing**: Matrix testing across Python versions and platforms
 - **Build**: Creates Python distributions
@@ -239,9 +260,11 @@ Jobs:
 ### Release Workflow (`.github/workflows/release.yml`)
 
 Triggers on:
+
 - Git tags matching `v*`
 
 Jobs:
+
 - **Test**: Run tests on multiple platforms
 - **Build Python**: Create wheel and source distributions
 - **Build Binaries**: Create standalone binaries for macOS
@@ -265,6 +288,7 @@ Jobs:
 ### PyInstaller Configuration
 
 The `pyinstaller.spec` file configures:
+
 - Hidden imports for macOS frameworks
 - Dependency bundling
 - Executable optimization
@@ -294,14 +318,17 @@ The `pyinstaller.spec` file configures:
 ### Common Issues
 
 1. **PyObjC installation fails on Linux**:
+
    - Expected behavior - package is macOS-only
    - Use `--skip-binary` flag for Linux development
 
-2. **Version not updating**:
+1. **Version not updating**:
+
    - Ensure you're building from git repository
    - Check that hatch-vcs is installed
 
-3. **Binary build fails**:
+1. **Binary build fails**:
+
    - Requires macOS with PyInstaller
    - Install with `pip install pyinstaller`
 
@@ -321,10 +348,10 @@ python -m macdefaultbrowsy --help
 ## Contributing
 
 1. Fork the repository
-2. Create feature branch
-3. Run tests: `./scripts/test.sh`
-4. Submit pull request
-5. Ensure CI passes
+1. Create feature branch
+1. Run tests: `./scripts/test.sh`
+1. Submit pull request
+1. Ensure CI passes
 
 ## Resources
 

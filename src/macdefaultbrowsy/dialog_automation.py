@@ -44,9 +44,7 @@ def _dialog_browser_name(browser_name: str) -> str:
 def _run_osascript(script: str) -> str | None:
     """Run *osascript* synchronously and return trimmed stdout on success."""
     try:
-        completed = subprocess.run(
-            ["osascript", "-e", script], capture_output=True, text=True, check=True
-        )
+        completed = subprocess.run(["osascript", "-e", script], capture_output=True, text=True, check=True)
         return completed.stdout.strip()
     except subprocess.CalledProcessError as exc:  # pragma: no cover – OS only
         logger.debug("osascript failed: {}", exc)
@@ -85,9 +83,7 @@ def _monitor_and_click(browser_name: str) -> None:  # runs in thread
             end tell'''
         result = _run_osascript(script)
         if result and result.startswith("Clicked:"):
-            logger.info(
-                "Dialog confirmed with button: {}", result.replace("Clicked:", "")
-            )
+            logger.info("Dialog confirmed with button: {}", result.replace("Clicked:", ""))
             return
     # If we get here – no click
     logger.warning("Failed to auto-confirm the default-browser dialog.")
@@ -103,8 +99,6 @@ def start_dialog_confirmation(browser_name: str) -> threading.Thread:
 
     Returns the thread object so caller can wait for completion.
     """
-    thread = threading.Thread(
-        target=_monitor_and_click, args=(browser_name,), daemon=False
-    )
+    thread = threading.Thread(target=_monitor_and_click, args=(browser_name,), daemon=False)
     thread.start()
     return thread
